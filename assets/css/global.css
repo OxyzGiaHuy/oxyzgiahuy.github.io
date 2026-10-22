@@ -152,14 +152,49 @@ div.lazy {
   position: absolute;
   top: 2px;
   right: 0;
-  width: 44%;
-  max-width: 92px;
+  width: calc(44% * var(--mascot-size, 1));
+  max-width: calc(92px * var(--mascot-size, 1));
   height: auto;
   transform: rotate(14deg);
   z-index: 2;
   pointer-events: none;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
 }
+
+/* Cursor-following mascot next to the name on the homepage (assets/js/page_mascot.js) */
+.page-mascot-slot {
+    margin: -14px 12px -64px 0;  /* overlap the name row so the bio does not move down */
+}
+.page-mascot {
+    position: relative;
+    display: block;
+    width: var(--page-mascot-size, 120px);
+    height: var(--page-mascot-size, 120px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.page-mascot:focus { outline: none; }
+.page-mascot:focus-visible { outline: 2px solid #007bff; outline-offset: 2px; border-radius: 8px; }
+.page-mascot-squash {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 78%;
+}
+.page-mascot-directions,
+.page-mascot-reactions {
+    position: absolute;
+    inset: 0;
+    background-size: 300% 300%;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+}
+.page-mascot-reactions { opacity: 0; }
 
 /* News card (_includes/widgets/news_card.html): year column, type icon, text, month */
 .news-filters { color: #007bff; }

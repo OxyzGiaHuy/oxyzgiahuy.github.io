@@ -1,0 +1,10 @@
+{%- assign mascot = site.data.profile.page_mascot -%}
+{%- if mascot -%}
+<button type="button" class="page-mascot {{ include.class }}" aria-label="Boop the mascot" title="{{ mascot.tooltip | default: 'Poke me' }}" style="--page-mascot-size: {{ mascot.size | default: 120 }}px;">
+    <span class="page-mascot-squash">
+        <span class="page-mascot-directions" style="background-image: url('{{ mascot.directions | relative_url }}');"></span>
+        <!-- always loaded, so the first click does not wait for the second sheet -->
+        <span class="page-mascot-reactions" style="background-image: url('{{ mascot.reactions | relative_url }}');"></span>
+    </span>
+</button>
+{%- endif -%}

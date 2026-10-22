@@ -2,6 +2,11 @@ primary_name: "Gia Huy Thai"
 secondary_name: ""
 navbar_name: "Gia Huy Thai"  # used in browser tab titles
 navbar_brand: "About me"  # text shown at the left of the top navbar
+page_mascot:  # cartoon of me next to my name; follows the cursor and reacts when clicked
+  directions: /assets/images/mascot/huy-directions.webp
+  reactions: /assets/images/mascot/huy-reactions.webp
+  size: 112
+  tooltip: "Poke me"
 
 positions:
 - name: Undergraduate Researcher

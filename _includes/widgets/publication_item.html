@@ -5,7 +5,7 @@
             {%- if item.mascot -%}
             <picture class="pub-mascot">
                 {%- if item.mascot.webp %}<source srcset="{{ item.mascot.webp | relative_url }}" type="image/webp">{% endif -%}
-                <img src="{{ item.mascot.fallback | relative_url }}" alt="" loading="lazy">
+                <img src="{{ item.mascot.fallback | relative_url }}" alt="" loading="lazy"{% if item.mascot.scale %} style="--mascot-size: {{ item.mascot.scale }};"{% endif %}>
             </picture>
             {%- endif -%}
             {%- if item.cover -%}
