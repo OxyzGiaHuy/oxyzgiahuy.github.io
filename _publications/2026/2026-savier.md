@@ -1,14 +1,13 @@
 ---
 title: >-
   SAVIER: Source-Anchored Visual Inspection and Evidence-Guided Repair for Vietnamese Cultural Text-to-Image Generation
-# date sets display order: newest submission first (SOICT, ICRA, Neurocomputing)
+# date sets display order: newest first (SOICT, ICRA, Neurocomputing)
 date: 2026-09-29 00:00:00 +0700
 selected: true
 pub: "SOICT"
 pub_date: "2026"
-venue_tag: "Under Review"
-venue_class: review
-pub_pre: "Submitted to "
+venue_tag: "SOICT'26"
+venue_class: soict
 abstract: >-
   A training-free, one-pass repair framework that grounds Vietnamese cultural text-to-image generation in human-verified evidence and reference photographs through Curator, prompt-blind Observer, and Refiner roles.
 mascot:
