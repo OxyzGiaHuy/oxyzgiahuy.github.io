@@ -1,6 +1,7 @@
 primary_name: "Gia Huy Thai"
 secondary_name: ""
-navbar_name: "Gia Huy Thai"
+navbar_name: "Gia Huy Thai"  # used in browser tab titles
+navbar_brand: "About me"  # text shown at the left of the top navbar
 
 positions:
 - name: Undergraduate Researcher
