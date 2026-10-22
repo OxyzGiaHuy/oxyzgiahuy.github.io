@@ -1,21 +1,49 @@
-{% assign news_by_year = site.news | sort: "date" | reverse | slice: 0, include.limit | group_by_exp: "item", "item.date | date: '%Y'" -%}
+{%- comment -%}
+News with a type icon per item and filters. The newest `include.recent` items show by default;
+the filters reveal all items or one category. Categories come from each item's `category`
+front matter (paper, award, milestone); assets/js/news_filters.js does the switching.
+{%- endcomment -%}
+{%- assign recent = include.recent | default: 5 -%}
+{%- assign news = site.news | sort: "date" | reverse | slice: 0, include.limit -%}
+{%- assign count_paper = news | where: "category", "paper" | size -%}
+{%- assign count_award = news | where: "category", "award" | size -%}
+{%- assign count_milestone = news | where: "category", "milestone" | size -%}
+{%- assign news_by_year = news | group_by_exp: "item", "item.date | date: '%Y'" -%}
 
-<div class="my-3 bg-white shadow-sm rounded-xl">
-    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-rss"></i> News</h6>
-    <div class="px-3 pb-1 small">
-        {% for year in news_by_year %}
-        <div class="media py-1 {% if not_first -%}border-top border-gray{%- endif %}">
-            {% assign not_first = true %}
-            <div class="mr-3 text-muted my-1">{{ year.name }}</div>
-            <div class="media-body">
-                {% for item in year.items %}
-                <div class="my-1 d-flex">
-                    <div>{{ item.title }}</div>
-                    <div class="ml-auto mt-auto text-muted no-break"><i>{{ item.date | date: "%b %d" }}</i></div>
-                </div>
-                {% endfor %}
-            </div>
+<section class="my-3 bg-white shadow-sm rounded-xl news-widget" aria-label="News">
+    <div class="p-3 border-bottom border-gray d-flex flex-wrap align-items-baseline">
+        <h6 class="mb-0 mr-2"><i class="fas fa-rss"></i> News</h6>
+        {%- if news.size > recent %}
+        <div class="news-filters small" aria-label="Filter news">
+            [<button type="button" data-news-filter="recent" aria-pressed="true">recent ({{ recent }})</button> |
+            <button type="button" data-news-filter="all" aria-pressed="false">all ({{ news.size }})</button>
+            {%- if count_paper > 0 %} | <button type="button" data-news-filter="paper" aria-pressed="false">papers ({{ count_paper }})</button>{% endif %}
+            {%- if count_award > 0 %} | <button type="button" data-news-filter="award" aria-pressed="false">awards ({{ count_award }})</button>{% endif %}
+            {%- if count_milestone > 0 %} | <button type="button" data-news-filter="milestone" aria-pressed="false">milestones ({{ count_milestone }})</button>{% endif %}]
         </div>
-        {% endfor %}
+        {%- endif %}
     </div>
-</div>
+    <div class="px-3 py-2 small" aria-live="polite" data-news-recent="{{ recent }}">
+        {%- assign index = 0 %}
+        {%- for year in news_by_year %}
+        <div class="news-year-group"{% if index >= recent %} hidden{% endif %}>
+            <div class="news-year text-muted">{{ year.name }}</div>
+            <ul class="list-unstyled mb-0">
+                {%- for item in year.items %}
+                {%- case item.category %}
+                {%- when "paper" %}{% assign icon = "fa-file-lines" %}{% assign label = "Paper" %}
+                {%- when "award" %}{% assign icon = "fa-trophy" %}{% assign label = "Award" %}
+                {%- else %}{% assign icon = "fa-flag" %}{% assign label = "Milestone" %}
+                {%- endcase %}
+                <li class="news-entry" data-news-category="{{ item.category | default: 'milestone' }}"{% if index >= recent %} hidden{% endif %}>
+                    <span class="news-type news-type-{{ item.category | default: 'milestone' }}" role="img" aria-label="{{ label }}" title="{{ label }}"><i aria-hidden="true" class="fas {{ icon }}"></i></span>
+                    <div class="news-text">{{ item.title }}</div>
+                    <time class="news-date text-muted no-break" datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: "%b" }}</time>
+                </li>
+                {%- assign index = index | plus: 1 %}
+                {%- endfor %}
+            </ul>
+        </div>
+        {%- endfor %}
+    </div>
+</section>

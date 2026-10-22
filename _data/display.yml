@@ -1,8 +1,9 @@
 homepage:
   show_experience: true
-  show_news: false
+  show_awards: false  # awards now appear in News; the list stays in profile.yml
+  show_news: true
   show_selected_publications: true
-  num_news: 10
+  num_news: 20
 
 # The template attribution is retained in the footer.
 footer_text: >-
