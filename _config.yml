@@ -44,7 +44,7 @@ exclude:
   - mipnerf360/
   - zipnerf/
 
-# timezone: Asia/Shanghai
+timezone: Asia/Ho_Chi_Minh  # GitHub builds in UTC; without this, dates at midnight +07 show a day (and month) early
 
 collections:
   - publications
