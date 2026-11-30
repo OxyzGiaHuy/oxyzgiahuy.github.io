@@ -17,9 +17,9 @@ cover: /assets/images/covers/savier.png
 authors:
   - Gia Huy Thai*
   - Duc-Tien Khong*
-  - Minh-Triet Tran
   - Trung-Nghia Le
 links:
   Project Page: /savier/
+  Paper: https://arxiv.org/abs/2611.00722
   Code: https://github.com/OxyzGiaHuy/SAVIER
 ---
