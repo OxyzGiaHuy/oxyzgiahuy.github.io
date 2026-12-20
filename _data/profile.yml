@@ -71,8 +71,10 @@ education:
 experience:
 - name: Trivita AI
   logo: /assets/images/badges/logo_trivita.png
-  position: Intern Research Engineer
-  date: Sep. 2026 - present
+  position: AI Engineer
+  date: Dec. 2026 - present
+  prev_position: Intern Research Engineer
+  prev_date: Sep. 2026 - Dec. 2026
 - name: Multimedia Synergy Lab (MSLab)
   logo: /assets/images/badges/logo_mslab.png
   position: Research Assistant
