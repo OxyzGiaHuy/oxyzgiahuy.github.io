@@ -8,7 +8,16 @@ pub: "arXiv preprint"
 pub_date: "2026"
 venue_tag: "arXiv'26"
 venue_class: arxiv
-pub_last: ' <span class="badge badge-pill badge-publication badge-secondary">Submitted to ICRA 2027</span>'
+status: submitted
+status_note: "ICRA 2027"
+bibtex: |
+  @misc{Thai_2026_ICRA,
+    author        = {Thai, Gia Huy and Ly, Quang-Thinh and Phan, Anh-Minh and Dang, Tuan},
+    title         = {Repair Before You Fuse: Frozen-Host Adaptation for Corrupted-but-Present Sensors},
+    year          = {2026},
+    eprint        = {2609.35264},
+    archivePrefix = {arXiv}
+  }
 abstract: >-
   Boundary Feature Repair (BFR) adapts camera and LiDAR features at the interfaces of a frozen 3D detector, improving robustness to corrupted-but-present sensors on KITTI-C and nuScenes-R without retraining the host model.
 cover: /assets/images/covers/repair-before-you-fuse.png

@@ -8,6 +8,14 @@ pub: "SOICT"
 pub_date: "2026"
 venue_tag: "SOICT'26"
 venue_class: soict
+status: accepted
+bibtex: |
+  @inproceedings{Thai_2026_SOICT,
+    author    = {Thai, Gia-Huy and Khong, Duc-Tien and Le, Trung-Nghia},
+    title     = {{SAVIER}: Source-Anchored Visual Inspection and Evidence-Guided Repair for Vietnamese Cultural Text-to-Image Generation},
+    booktitle = {International Symposium on Information and Communication Technology (SOICT)},
+    year      = {2026}
+  }
 abstract: >-
   A training-free, one-pass repair framework that grounds Vietnamese cultural text-to-image generation in human-verified evidence and reference photographs through Curator, prompt-blind Observer, and Refiner roles.
 mascot:

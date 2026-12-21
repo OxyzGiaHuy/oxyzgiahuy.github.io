@@ -1,0 +1,17 @@
+{%- comment -%} Publication status tag: status = accepted | under_review | submitted, optional status_note.
+Rounded solid tag in the venue-tag type style; the note follows in muted text. {%- endcomment -%}
+{%- assign st = include.item.status -%}{%- assign tail = nil -%}
+{%- if st -%}
+  {%- assign note = include.item.status_note -%}
+  {%- if st == "accepted" -%}
+    {%- assign label = "Accepted" -%}{%- if note -%}{%- capture tail -%}· {{ note }}{%- endcapture -%}{%- endif -%}
+  {%- elsif st == "under_review" -%}
+    {%- assign label = "Under Review" -%}{%- if note -%}{%- capture tail -%}at {{ note }}{%- endcapture -%}{%- endif -%}
+  {%- elsif st == "submitted" -%}
+    {%- assign label = "Submitted" -%}{%- if note -%}{%- capture tail -%}to {{ note }}{%- endcapture -%}{%- endif -%}
+  {%- else -%}
+    {%- assign label = note | default: st -%}
+  {%- endif -%}
+  <span class="pub-status pub-status-{{ st }}"><span class="pub-status-label">{{ label }}</span>{% if tail %} <span class="pub-status-note">{{ tail }}</span>{% endif %}</span>
+  {%- assign tail = nil -%}
+{%- endif -%}

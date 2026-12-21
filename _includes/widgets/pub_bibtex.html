@@ -1,0 +1,10 @@
+{%- comment -%} Inline [BibTeX] toggle; opens the entry below the links without JS. {%- endcomment -%}
+{%- if include.item.bibtex -%}
+<details class="pub-bibtex">
+  <summary>[BibTeX]</summary>
+  <div class="pub-bibtex-box">
+    <button type="button" class="pub-bibtex-copy" onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText);this.textContent='Copied';">Copy</button>
+    <pre>{{ include.item.bibtex | strip | escape }}</pre>
+  </div>
+</details>
+{%- endif -%}
