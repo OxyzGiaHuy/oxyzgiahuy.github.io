@@ -12,7 +12,7 @@ positions:
 - name: Undergraduate Researcher
 
 email: "thaigiahuy.hlk@gmail.com"
-# cv_link: /assets/data/GiaHuyThai_Researcher.pdf  # CV link hidden for now
+# cv_link: (none; old CV PDFs removed 2026-12-21)
 gscholar: "https://scholar.google.com.vn/citations?user=SIsr2TgAAAAJ&hl=vi"
 github: OxyzGiaHuy
 # twitter: your_twitter_id  # Do not include the '@' symbol
@@ -59,7 +59,7 @@ education:
   logo: /assets/images/badges/logo_hcmus.png
   position: >-
     Faculty of Information Technology | Honors Program <br/>
-    GPA: 3.86/4.0
+    GPA: 3.87/4.0
   date: Sep. 2023 - present
 - name: Hoang Le Kha High School for the Gifted, Tay Ninh
   logo: /assets/images/badges/logo_hlk.png
