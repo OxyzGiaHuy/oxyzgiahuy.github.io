@@ -197,7 +197,7 @@ div.lazy {
 .page-mascot-reactions { opacity: 0; }
 
 /* News card (_includes/widgets/news_card.html): year column, type icon, text, month */
-.news-filters { color: #007bff; }
+.news-filters { color: #0069d9; }
 .news-filters button {
     padding: 0;
     border: 0;
@@ -207,7 +207,7 @@ div.lazy {
     cursor: pointer;
 }
 .news-filters button[aria-pressed="true"] { color: #212529; font-weight: 600; }
-.news-filters button:hover { color: #007bff; }
+.news-filters button:hover { color: #0050a8; }
 .news-year-group { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .75rem; padding: .25rem 0; }
 .news-year-group + .news-year-group:not([hidden]) { border-top: 1px solid #dee2e6; }
 .news-year-group[hidden], .news-entry[hidden] { display: none; }
@@ -222,3 +222,158 @@ div.lazy {
     .news-year-group { grid-template-columns: 2.5rem minmax(0, 1fr); gap: .5rem; }
     .news-entry { gap: .5rem; }
 }
+
+/* Publication status (widgets/pub_status.html): rounded solid tag, same type as .venue-tag. */
+.pub-status {
+  margin-left: 4px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.pub-status-label {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  color: #fff;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+.pub-status-note { margin-left: 3px; color: #6c757d; }
+.pub-status-accepted .pub-status-label { background-color: #1e7b45; }
+.pub-status-under_review .pub-status-label { background-color: #9c6500; }
+.pub-status-submitted .pub-status-label { background-color: #5d6d7e; }
+
+/* Inline BibTeX toggle (widgets/pub_bibtex.html) */
+.abstract-links > a { margin-right: 2px; }
+.pub-bibtex { display: inline; }
+.pub-bibtex > summary { display: inline; cursor: pointer; color: #007bff; list-style: none; }
+.pub-bibtex > summary::-webkit-details-marker { display: none; }
+.pub-bibtex > summary:hover { text-decoration: underline; }
+.pub-bibtex-box { position: relative; margin: 6px 0 2px; }
+.pub-bibtex-box pre {
+  margin: 0;
+  padding: 8px 10px;
+  background: #f6f8fa;
+  border: 1px solid #e1e4e8;
+  border-radius: 4px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #24292e;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding-right: 56px;
+}
+.pub-bibtex-copy {
+  position: absolute; top: 6px; right: 6px;
+  font-size: 11px; padding: 1px 8px;
+  border: 1px solid #d1d5da; border-radius: 3px; background: #fff; color: #444; cursor: pointer;
+}
+
+/* Research themes strip (widgets/research_themes_card.html): three text columns split by hairlines,
+   papers as a plain arrow list (no pills). */
+.research-themes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.research-theme { padding: 0 24px; border-left: 1px solid #e9ecef; }
+.research-theme:first-child { padding-left: 0; border-left: 0; }
+.research-theme:last-child { padding-right: 0; }
+.research-theme-name { font-weight: 700; color: #c45f00; margin-bottom: 4px; }
+.research-theme-blurb { font-size: 13px; line-height: 1.5; color: #6c757d; margin-bottom: 8px; }
+.research-theme-papers { list-style: none; padding: 0; margin: 0; font-size: 13.5px; line-height: 1.5; }
+.research-theme-papers li { position: relative; padding-left: 16px; }
+.research-theme-papers li + li { margin-top: 2px; }
+.research-theme-papers li::before { content: "\2192"; position: absolute; left: 0; color: #9aa4ad; }
+@media (max-width: 767.98px) {
+  .research-themes-grid { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .research-theme { padding: 0; border-left: 0; }
+}
+
+/* Recent writing card (widgets/recent_writing_card.html) */
+.recent-writing-title { font-weight: 500; }
+
+/* Link color: Bootstrap #007bff is 3.98:1 on white; #0069d9 (same hue) reaches 5.2:1 for small link text. */
+a { color: #0069d9; }
+a:hover { color: #0050a8; }
+.pub-bibtex > summary { color: #0069d9; }
+
+/* Homepage sidebar layout (index.html, display.yml homepage.layout: sidebar).
+   Left: photo card + Research Themes (320px). Right: About Me and the other cards. */
+@media (min-width: 992px) {
+  .home-layout {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+  /* Sticky set by assets/js/home_sidebar.js. A column taller than the window scrolls until its bottom shows. */
+  .home-aside.is-sticky {
+    position: sticky;
+    top: min(80px, calc(100vh - var(--home-aside-h, 0px) - 16px));
+  }
+}
+.home-aside > * + * { margin-top: 16px; }
+.home-main > .home-about { margin-bottom: 16px; }
+
+.home-profile .card-body { padding: 24px; text-align: center; }
+.home-profile-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin-bottom: 16px;
+}
+.home-profile-name { font-size: 1.75rem; line-height: 1.2; font-weight: 400; color: #212529; }
+.home-profile-role { margin-top: 4px; color: #5b6570; }
+.home-profile-links { display: flex; justify-content: center; gap: 4px; margin-top: 12px; }
+.home-profile-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 18px;
+  transition: background-color 0.15s ease;
+}
+.home-profile-links a:hover,
+.home-profile-links a:focus-visible { background-color: #e9ecef; text-decoration: none; }
+
+.home-about-body { position: relative; padding: 24px 32px; }
+.home-about-bio { max-width: 37rem; }  /* about 80 characters per line at 16px Lato */
+.home-about-mascot { position: absolute; top: 12px; right: 20px; }
+
+.research-themes-side { padding: 16px 24px 20px; }
+/* S2 thread: vertical line, orange ring per theme, papers = venue tag + title + status tag */
+.rt-thread { list-style: none; margin: 0; padding: 0; }
+.rt-node { position: relative; padding: 0 0 16px 20px; }
+.rt-node:last-child { padding-bottom: 0; }
+.rt-node::before { content: ""; position: absolute; left: 3px; top: 8px; bottom: -8px; border-left: 1.5px solid #dee2e6; }
+.rt-node:last-child::before { display: none; }
+.rt-node::after {
+  content: ""; position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: 50%;
+  border: 2px solid #c45f00; background: #fff; transition: background-color .2s ease;
+}
+.rt-node:hover::after { background: #c45f00; }
+.rt-name { font-size: 15px; font-weight: 700; color: #c45f00; line-height: 1.35; }
+.rt-blurb { margin: 2px 0 8px; font-size: 13px; line-height: 1.5; color: #6c757d; }
+.rt-papers { list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 1.45; }
+.rt-paper { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.rt-paper + .rt-paper { margin-top: 10px; }
+.venue-tag.rt-tag { font-size: 11px; padding: 1px 6px; margin-right: 0; top: 0; }
+.rt-title { font-weight: 600; }
+.rt-status { grid-column: 2; margin-top: 3px; font-size: 12px; line-height: 1.4; }
+.rt-status .pub-status-label { font-size: 10.5px; padding: 0 8px; }
+.rt-status .pub-status { margin-left: 0; white-space: normal; }
+.rt-status .pub-status-note { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .rt-node::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .home-profile-links a { transition: none; }
+}
+/* Cards in the narrower right column: covers keep about 160px, dates wrap below long lines. */
+@media (min-width: 1200px) {
+  .home-main .pub-cover { flex: 0 0 25%; max-width: 25%; }
+  .home-main .pub-cover + [class*="col-"] { flex: 0 0 75%; max-width: 75%; }
+}
+.home-main .media-body > .small.d-flex { flex-wrap: wrap; column-gap: 8px; }

@@ -14,8 +14,10 @@
 
 .blog-post-page .display-4 {
     font-family: "Noto Sans", "Lato", "Segoe UI", sans-serif;
+    font-size: 2.3rem;
+    line-height: 1.25;
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
 }
 
 .blog-content {
@@ -212,13 +214,15 @@ h1, h2, h3, h4, h5, h6,
 /* Blog layout - content preserves original width, TOC uses remaining space */
 .blog-layout-wrapper {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
+    max-width: 1140px;          /* same width as the navbar container, so the card lines up with the brand */
+    margin: 0 auto;
     padding: 0 15px;
-    gap: 1.5rem;
+    gap: 2rem;
 }
 
 .blog-main {
-    flex: 0 1 950px;
+    flex: 0 1 800px;            /* text column about 70-80 characters per line */
     min-width: 0;
 }
 
