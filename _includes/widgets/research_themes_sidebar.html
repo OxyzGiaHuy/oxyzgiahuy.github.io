@@ -1,0 +1,28 @@
+{%- comment -%}
+Research themes for the narrow homepage sidebar (design S2 "thread", chosen 2026-12-21):
+a thin vertical line with an orange ring per theme; each paper shows its venue tag, title and status tag.
+Data: _data/research_themes.yml. Venue tag and status come from the publication file named in `pub`.
+{%- endcomment -%}
+<div class="bg-white shadow-sm rounded-xl research-themes-side">
+    <h6 class="mb-3"><i class="fas fa-compass"></i> Research Themes</h6>
+    <ol class="rt-thread">
+        {% for theme in site.data.research_themes %}
+        <li class="rt-node">
+            <div class="rt-name">{{ theme.name }}</div>
+            <p class="rt-blurb">{{ theme.blurb }}</p>
+            <ul class="rt-papers">
+                {% for p in theme.papers %}
+                {%- assign doc = nil -%}
+                {%- if p.pub -%}{%- assign doc = site.publications | where_exp: "x", "x.path contains p.pub" | first -%}{%- endif -%}
+                {%- assign first = p.url | slice: 0 -%}
+                <li class="rt-paper">
+                    {%- if doc.venue_tag -%}<span class="venue-tag venue-{{ doc.venue_class | default: 'default' }} rt-tag">{{ doc.venue_tag }}</span>{%- else -%}<span></span>{%- endif -%}
+                    <a class="rt-title" href="{% if first == '/' %}{{ p.url | relative_url }}{% else %}{{ p.url }}{% endif %}"{% unless first == '/' %} target="_blank" rel="noopener"{% endunless %}>{{ p.label }}</a>
+                    {%- if doc.status -%}<span class="rt-status">{% include widgets/pub_status.html item=doc %}</span>{%- endif -%}
+                </li>
+                {% endfor %}
+            </ul>
+        </li>
+        {% endfor %}
+    </ol>
+</div>

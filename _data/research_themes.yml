@@ -1,0 +1,27 @@
+# Research themes on the homepage (sidebar: widgets/research_themes_sidebar.html; stacked: widgets/research_themes_card.html).
+# pub: file name in _publications/ - the sidebar reads venue tag and status from it, so they never drift.
+# Theme names follow the bio in profile.yml. Paper-to-theme mapping: draft, confirm with Gia Huy.
+- name: Multimodal and robust perception
+  icon: fas fa-shield-alt
+  blurb: Perception that stays reliable when sensors are corrupted or categories are unseen.
+  papers:
+    - label: Repair Before You Fuse
+      pub: 2026-repair-before-you-fuse.md
+      url: https://arxiv.org/abs/2609.35264
+    - label: How Many Categories Are Enough?
+      pub: 2026-how-many-categories.md
+      url: https://arxiv.org/abs/2610.00236
+- name: Generative models
+  icon: fas fa-palette
+  blurb: Text-to-image generation grounded in verified evidence for Vietnamese culture.
+  papers:
+    - label: SAVIER
+      pub: 2026-savier.md
+      url: /savier/
+- name: Mixture-of-experts architectures
+  icon: fas fa-project-diagram
+  blurb: Input-adaptive expert routing for histopathology image segmentation.
+  papers:
+    - label: SAGE
+      pub: 2026-sage.md
+      url: /sage/

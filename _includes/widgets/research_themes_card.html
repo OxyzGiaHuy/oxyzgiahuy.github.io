@@ -1,0 +1,18 @@
+{%- comment -%} Research themes strip: each theme links to its papers. Data: _data/research_themes.yml (icon field kept in data, not rendered). {%- endcomment -%}
+<div class="my-3 p-3 bg-white shadow-sm rounded-xl research-themes">
+    <h6 class="mb-3"><i class="fas fa-compass"></i> Research Themes</h6>
+    <div class="research-themes-grid">
+        {% for theme in site.data.research_themes %}
+        <div class="research-theme">
+            <div class="research-theme-name">{{ theme.name }}</div>
+            <p class="research-theme-blurb">{{ theme.blurb }}</p>
+            <ul class="research-theme-papers">
+                {% for p in theme.papers %}
+                {%- assign first = p.url | slice: 0 -%}
+                <li><a class="research-theme-paper" href="{% if first == '/' %}{{ p.url | relative_url }}{% else %}{{ p.url }}{% endif %}"{% unless first == '/' %} target="_blank" rel="noopener"{% endunless %}>{{ p.label }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+</div>

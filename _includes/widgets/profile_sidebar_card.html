@@ -1,0 +1,49 @@
+{%- comment -%}
+Homepage sidebar card (display.yml homepage.layout: sidebar): portrait, name, role, contact icons.
+The bio is in widgets/about_card.html. The stacked layout still uses widgets/profile_card.html.
+{%- endcomment -%}
+{%- assign profile = site.data.profile -%}
+<div class="card border-0 shadow-sm bg-white home-profile">
+    <div class="card-body">
+        {% if profile.portrait_url %}
+        <img src="{{ profile.portrait_url | relative_url }}" class="home-profile-photo" alt="{{ profile.primary_name }}"{% if profile.portrait_caption %} data-toggle="tooltip" data-placement="bottom" title="{{ profile.portrait_caption }}"{% endif %}>
+        {% endif %}
+        <div class="home-profile-name">
+            {{ profile.primary_name }}{% if profile.secondary_name and profile.secondary_name != "" %} <small>{{ profile.secondary_name }}</small>{% endif %}
+        </div>
+        <div class="home-profile-role text-profile-position">
+            {% for position in profile.positions %}
+            {% if position.logo -%}
+            <img src="{{ position.logo | relative_url }}" alt="Logo" class="inline-badge"/>
+            {%- endif %}
+            {{ position.name }}{% unless forloop.last %}<br/>{% endunless %}
+            {% endfor %}
+        </div>
+        <nav class="home-profile-links" aria-label="Contact and profiles">
+            <a href="mailto:{{ profile.email | encode_email }}" aria-label="Email" title="Email" data-toggle="tooltip"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            {% if profile.gscholar %}
+            {%- if profile.gscholar contains 'scholar.google' -%}
+            {%- assign gscholar_url = profile.gscholar -%}
+            {%- else -%}
+            {%- assign gscholar_url = 'https://scholar.google.com/citations?user=' | append: profile.gscholar -%}
+            {%- endif -%}
+            <a target="_blank" rel="noopener" href="{{ gscholar_url }}" aria-label="Google Scholar" title="Google Scholar" data-toggle="tooltip"><i class="fab fa-google-scholar" aria-hidden="true"></i></a>
+            {% endif %}
+            {% if profile.github %}
+            <a target="_blank" rel="noopener" href="https://github.com/{{ profile.github }}" aria-label="GitHub" title="GitHub" data-toggle="tooltip"><i class="fab fa-github" aria-hidden="true"></i></a>
+            {% endif %}
+            {% if profile.linkedin %}
+            <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/{{ profile.linkedin }}" aria-label="LinkedIn" title="LinkedIn" data-toggle="tooltip"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+            {% endif %}
+            {% if profile.orcid %}
+            <a target="_blank" rel="noopener" href="https://orcid.org/{{ profile.orcid }}" aria-label="ORCID" title="ORCID" data-toggle="tooltip"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+            {% endif %}
+            {% if profile.twitter %}
+            <a target="_blank" rel="noopener" href="https://twitter.com/{{ profile.twitter }}" aria-label="Twitter" title="Twitter" data-toggle="tooltip"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            {% endif %}
+            {% if profile.cv_link %}
+            <a target="_blank" href="{{ profile.cv_link | relative_url }}" aria-label="Curriculum Vitae" title="Curriculum Vitae" data-toggle="tooltip"><i class="fas fa-file-alt" aria-hidden="true"></i></a>
+            {% endif %}
+        </nav>
+    </div>
+</div>

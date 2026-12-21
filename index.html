@@ -4,24 +4,55 @@ title: Homepage
 navbar_title: Home
 ---
 
-{% include widgets/profile_card.html %}
+{%- assign home = site.data.display.homepage -%}
 
-{% if site.data.display.homepage.show_experience %}
+{%- comment -%} Sections shared by both layouts (Education/Experience, News, Publications, Writing). {%- endcomment -%}
+{% capture home_sections %}
+{% if home.show_experience %}
     {% include widgets/experience_card.html %}
 {% endif %}
 
-{% if site.data.display.homepage.show_news %}
+{% if home.show_news %}
     {% assign count_news = site.news | size %}
     {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
+        {% include widgets/news_card.html limit=home.num_news %}
     {% endif %}
 {% endif %}
 
-{% if site.data.display.homepage.show_selected_publications %}
+{% if home.show_selected_publications %}
     {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
     {%
         include widgets/publication_card.html
         publications=pubs
         title='<i class="fas fa-star"></i> Selected Publications'
     %}
+{% endif %}
+
+{% if home.show_recent_writing %}
+    {% include widgets/recent_writing_card.html limit=home.num_recent_writing %}
+{% endif %}
+{% endcapture %}
+
+{% if home.layout == "sidebar" %}
+<div class="home-layout">
+    <aside class="home-aside" data-sticky="{% if home.sidebar_sticky %}true{% else %}false{% endif %}">
+        {% include widgets/profile_sidebar_card.html %}
+        {% if home.show_research_themes %}
+            {% include widgets/research_themes_sidebar.html %}
+        {% endif %}
+    </aside>
+    <div class="home-main">
+        {% include widgets/about_card.html %}
+        {{ home_sections }}
+    </div>
+</div>
+{% if home.sidebar_sticky %}<script defer src="{{ '/assets/js/home_sidebar.js' | relative_url }}"></script>{% endif %}
+{% else %}
+{% include widgets/profile_card.html %}
+
+{% if home.show_research_themes %}
+    {% include widgets/research_themes_card.html %}
+{% endif %}
+
+{{ home_sections }}
 {% endif %}

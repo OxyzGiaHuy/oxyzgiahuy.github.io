@@ -1,9 +1,14 @@
 homepage:
+  layout: sidebar        # sidebar: photo card + Research Themes on the left, About Me and the rest on the right; stacked: the old single column
+  sidebar_sticky: true   # left column stays in view while scrolling (sidebar layout only)
   show_experience: true
   show_awards: false  # awards now appear in News; the list stays in profile.yml
   show_news: true
   show_selected_publications: true
   num_news: 20
+  show_research_themes: true   # strip under the profile card (_data/research_themes.yml)
+  show_recent_writing: true    # latest blog posts after Selected Publications
+  num_recent_writing: 3
 
 # The template attribution is retained in the footer.
 footer_text: >-

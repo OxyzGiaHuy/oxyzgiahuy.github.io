@@ -1,0 +1,18 @@
+{%- comment -%}
+"About Me" card for the sidebar homepage layout: bio from profile.yml (short_bio), with the
+cursor-following mascot in the right margin of the text. Bio lines are capped near 80 characters.
+{%- endcomment -%}
+{%- assign profile = site.data.profile -%}
+<div class="card border-0 shadow-sm bg-white home-about">
+    <h6 class="border-bottom border-gray p-3 mb-0">About Me</h6>
+    <div class="card-body home-about-body">
+        {% if profile.page_mascot %}
+        <div class="home-about-mascot">
+            {% include widgets/page_mascot.html %}
+        </div>
+        {% endif %}
+        <div class="text-profile-bio home-about-bio{% if profile.short_bio_text_justify %} text-justify{% endif %}">
+            {{ profile.short_bio }}
+        </div>
+    </div>
+</div>

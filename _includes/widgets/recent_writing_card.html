@@ -1,0 +1,22 @@
+{%- comment -%} Latest blog posts on the homepage. Life posts (category Life) are left out. {%- endcomment -%}
+{%- assign limit = include.limit | default: 3 -%}
+<div class="my-3 p-0 bg-white shadow-sm rounded-xl recent-writing">
+    <h6 class="border-bottom border-gray p-3 mb-0">
+        <i class="fas fa-feather-alt"></i> Recent Writing
+        <a href="{{ '/blog.html' | relative_url }}">(view all <i class="fas fa-angle-double-right"></i>)</a>
+    </h6>
+    {%- assign shown = 0 -%}
+    {%- for post in site.posts -%}
+        {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+        {%- assign cats = post.categories | join: "|" | downcase | split: "|" -%}
+        {%- if cats contains "life" -%}{%- continue -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+    <div class="recent-writing-item px-3 py-2 {% if shown < limit %}border-bottom border-gray{% endif %}">
+        <div class="d-flex justify-content-between align-items-baseline">
+            <a class="recent-writing-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            <time class="small text-muted text-nowrap ml-3" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+        </div>
+        <p class="small text-muted mb-0">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 160 }}</p>
+    </div>
+    {%- endfor -%}
+</div>
