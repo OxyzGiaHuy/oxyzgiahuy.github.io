@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - "/research/computer vision/2024/10/27/fmmix-feature-space-augmentation.html"
 layout: blog_post
 title: "FMMix: Feature-Space Augmentation for Better Model Generalization"
 date: 2024-10-27 20:00:00 +0700

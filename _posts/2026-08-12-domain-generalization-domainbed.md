@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - "/research/machine learning/2024/07/22/domain-generalization-domainbed.html"
 layout: blog_post
 title: "Domain Generalization: When Models Must Work in Unseen Domains"
 date: 2024-07-22 22:00:00 +0700

@@ -23,6 +23,7 @@ og_image: /assets/images/photos/og-image.jpg
 markdown: kramdown
 plugins:
   - jekyll-email-protect
+  - jekyll-redirect-from
 
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list
@@ -51,3 +52,12 @@ collections:
   - news
   - showcase
   - posts
+
+# Clean post URLs (posts only; a global permalink would also move pages like blog.html).
+# Old /<categories>/<date>/<slug>.html URLs redirect via redirect_from in each post.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      permalink: /blog/:year/:title/

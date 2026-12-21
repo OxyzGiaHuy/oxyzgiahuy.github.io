@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - "/research/computer vision/2024/08/01/autonomous-driving-domain-adaptation.html"
 layout: blog_post
 title: "From Autonomous Driving to Domain Adaptation: Research Lessons from AI Projects"
 date: 2024-08-01 20:00:00 +0700

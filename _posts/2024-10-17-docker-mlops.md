@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - "/mlops/engineering/2024/10/17/docker-mlops.html"
 layout: blog_post
 title: "Docker for MLOps: From Application Code to Reproducible Deployment"
 date: 2024-10-17 20:00:00 +0700

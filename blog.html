@@ -25,7 +25,7 @@ navbar_title: Blog
             </div>
             <div class="blog-entry-content">
                 <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-                <p>{{ post.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
+                <p>{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
                 <a class="blog-read-more" href="{{ post.url | relative_url }}">Read note <i class="fas fa-arrow-right"></i></a>
             </div>
         </article>

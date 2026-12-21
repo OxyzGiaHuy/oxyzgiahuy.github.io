@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - "/robotics/artificial intelligence/2024/09/12/ai-in-robotics.html"
 layout: blog_post
 title: "AI in Robotics: Perception, Learning, and Autonomy"
 date: 2024-09-12 20:00:00 +0700

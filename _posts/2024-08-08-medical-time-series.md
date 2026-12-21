@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - "/medical ai/research/2024/08/22/medical-time-series.html"
 layout: blog_post
 title: "Medical Time Series: From Patient Data to Clinical Forecasting"
 date: 2024-08-22 20:00:00 +0700

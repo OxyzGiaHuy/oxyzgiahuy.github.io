@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - "/mlops/cloud/2024/10/26/cloud-services-mlops.html"
 layout: blog_post
 title: "Cloud Services for MLOps: Deploying and Monitoring Machine Learning Systems"
 date: 2024-10-26 20:00:00 +0700

@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - "/medical ai/computer vision/2024/07/29/volumetric-medical-image-classification.html"
 layout: blog_post
 title: "Understanding Volumetric Medical Images: 3D CNNs, 3D U-Net, and 2.5D Models"
 date: 2024-07-29 23:00:00 +0700

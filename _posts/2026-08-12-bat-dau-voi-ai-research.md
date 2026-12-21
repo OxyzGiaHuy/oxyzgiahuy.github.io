@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - "/research/career/2024/07/08/bat-dau-voi-ai-research.html"
 layout: blog_post
 title: "Getting Started with AI Research: Choosing a Direction, Understanding Academia, and Finding Ideas"
 date: 2024-07-08 20:00:00 +0700

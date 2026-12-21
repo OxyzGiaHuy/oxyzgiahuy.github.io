@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - "/research/medical ai/2024/07/15/semi-supervised-medical-segmentation.html"
 layout: blog_post
 title: "Semi-Supervised Medical Segmentation: Making Use of Unlabeled Data"
 date: 2024-07-15 21:00:00 +0700
