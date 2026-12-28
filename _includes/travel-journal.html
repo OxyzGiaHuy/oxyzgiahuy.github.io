@@ -1,64 +1,270 @@
-{% assign stops = site.data.travel_journal %}
-{% assign photo_root = '/assets/travel/photos/' | relative_url %}
-<link rel="stylesheet" href="{{ '/assets/travel/atlas.css' | relative_url }}">
-<main class="journey" aria-label="Travel journal">
-  <header class="journey-intro" id="travel-top">
-    <div><p class="journey-kicker">Travel <span>/</span> 2023–2026</p>
-    <h1>Somewhere along the way.</h1>
-    <p class="cover-deck">Snapshots and notes from Vietnam, Denver, and Singapore.</p></div>
-    <a class="journey-top" href="#field-notes">Read the field notes <span aria-hidden="true">↓</span></a>
-  </header>
-  <section class="journey-explore" aria-label="Explore the trip">
-    <div class="journey-map-panel">
-      <div id="travel-atlas" data-photos="{{ photo_root }}"></div>
+<main
+  class="travel-obs"
+  id="travel-top"
+  data-assets-root="{{ '/assets/travel/' | relative_url }}"
+  data-photos-root="{{ '/assets/travel/photos/' | relative_url }}"
+  aria-label="Travel journal"
+>
+  <!-- Compact Editorial Masthead -->
+  <section class="masthead" aria-labelledby="page-title">
+    <div class="masthead__left">
+      <h1 id="page-title" class="masthead__title">
+        Beyond the lab, <em class="masthead__italic">across the map.</em>
+      </h1>
+      <p class="masthead__deck">
+        From summer schools in Vietnam to CVPR in Denver and city walks in Singapore — five stops, twenty-nine frames.
+      </p>
     </div>
-    <div class="journey-previews" aria-live="polite">
-      {% for stop in stops %}
-      {% assign preview = stop.photos.first %}
-      {% if stop.cover %}{% assign preview = stop.photos | where: 'file', stop.cover | first %}{% endif %}
-      <section class="journey-preview" data-preview="{{ stop.id }}"{% unless stop.id == 'denver' %} hidden{% endunless %}>
-        <img src="{{ photo_root }}{{ preview.file }}.webp" alt="{{ preview.alt | escape }}"{% if stop.id == 'denver' %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
-        <div class="preview-caption"><p class="journey-kicker">{{ stop.dates }} {{ stop.year }}</p>
-          <h2>{{ stop.place }}</h2>
-          <a class="preview-read" href="#{{ stop.id }}">See the photos <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-      {% endfor %}
-    </div>
-    <nav class="journey-index" aria-label="Choose a destination">
-      {% for stop in stops %}
-      <a class="journey-stop" href="#{{ stop.id }}" data-stop-link="{{ stop.id }}">
-        <img src="{{ photo_root }}{{ stop.photos.first.file }}-sm.webp" alt="" width="54" height="43">
-        <span><strong>{{ stop.place }}</strong><small>{{ stop.dates }} {{ stop.year }}</small></span>
-        <span class="stop-arrow" aria-hidden="true">↗</span>
-      </a>
-      {% endfor %}
-    </nav>
-  </section>
-  <section class="journey-chapters" id="field-notes" aria-labelledby="field-notes-title">
-    <h2 class="field-title" id="field-notes-title">Field notes</h2>
-    {% for stop in stops %}
-    <article class="journey-chapter" id="{{ stop.id }}" aria-labelledby="title-{{ stop.id }}">
-      <header><p class="journey-kicker">{{ stop.place }} <span>/</span> {{ stop.dates }} {{ stop.year }}</p>
-        <h2 id="title-{{ stop.id }}">{{ stop.title }}</h2><p class="journey-note">{{ stop.note }}</p></header>
-      <div class="journey-film">
-        {% for photo in stop.photos %}
-        <figure{% if forloop.first %} class="lead-shot"{% endif %}>
-          <a href="{{ photo_root }}{{ photo.file }}.webp" data-photo data-caption="{{ photo.caption | escape }}" data-date="{{ photo.date }}" data-place="{{ stop.place }}" aria-label="View photo: {{ photo.alt | escape }}">
-            <img loading="lazy" src="{{ photo_root }}{{ photo.file }}{% unless forloop.first %}-sm{% endunless %}.webp" alt="{{ photo.alt | escape }}">
-          </a>
-          {% if forloop.first %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
-        </figure>
-        {% endfor %}
+
+    <div class="masthead__right" aria-label="Journey telemetry and chronological route">
+      <div class="telemetry-strip" id="telemetry-strip">
+        <span id="telemetry-cities">05 CITIES</span>
+        <span class="telemetry-strip__dot" aria-hidden="true">·</span>
+        <span id="telemetry-countries">03 COUNTRIES</span>
+        <span class="telemetry-strip__dot" aria-hidden="true">·</span>
+        <span id="telemetry-frames">29 FRAMES</span>
+        <span class="telemetry-strip__dot" aria-hidden="true">·</span>
+        <span id="telemetry-km">18,100 KM</span>
       </div>
-    </article>
-    {% endfor %}
-    <a href="#travel-top" class="journey-top">Back to the globe ↑</a>
+      <div class="route-ticker" id="route-ticker" role="list" aria-label="Chronological flight route"></div>
+    </div>
   </section>
-  <dialog class="journey-viewer" aria-label="Photo viewer">
-    <div class="viewer-top"><span class="viewer-place"></span><button type="button" class="viewer-close" aria-label="Close photo">Close ×</button></div>
-    <img class="viewer-image" alt="">
-    <div class="viewer-foot"><div><p class="viewer-caption"></p><small class="viewer-meta"></small></div><div class="viewer-buttons"><button type="button" data-step="-1" aria-label="Previous photo">←</button><button type="button" data-step="1" aria-label="Next photo">→</button></div></div>
-  </dialog>
+
+  <!-- 3-Zone Light Observatory Triptych Hero -->
+  <section class="triptych" id="observatory-hero" aria-label="Flight log, sunlit globe observatory, and stacked photo deck">
+    <!-- LEFT ZONE: Boarding-Pass Flight Log -->
+    <aside class="ticket-card" aria-label="Boarding-pass flight itinerary">
+      <div class="ticket-card__head">
+        <div>
+          <span class="mono-kicker">BOARDING LOG</span>
+          <h2 class="ticket-card__title">Flight Itinerary</h2>
+        </div>
+        <span class="ticket-card__tag">5 LEGS</span>
+      </div>
+
+      <div class="ticket-perf" aria-hidden="true">
+        <span class="ticket-perf__notch ticket-perf__notch--left"></span>
+        <span class="ticket-perf__line"></span>
+        <span class="ticket-perf__notch ticket-perf__notch--right"></span>
+      </div>
+
+      <ol class="itinerary-list" id="itinerary-list" role="listbox" aria-label="Select destination"></ol>
+
+      <div class="ticket-perf" aria-hidden="true">
+        <span class="ticket-perf__notch ticket-perf__notch--left"></span>
+        <span class="ticket-perf__line"></span>
+        <span class="ticket-perf__notch ticket-perf__notch--right"></span>
+      </div>
+
+      <div class="ticket-card__foot">
+        <div class="ticket-metrics">
+          <div class="ticket-metric">
+            <span class="mono-kicker">COORDINATES</span>
+            <span class="ticket-metric__val" id="ticket-coords">1.35°N · 103.82°E</span>
+          </div>
+          <div class="ticket-metric ticket-metric--right">
+            <span class="mono-kicker">FROM SGN</span>
+            <span class="ticket-metric__val" id="ticket-distance">1,098 km</span>
+          </div>
+        </div>
+        <a href="#chapter-singapore" class="ticket-jump" id="ticket-jump">
+          <span>Read chapter</span>
+          <span class="ticket-jump__arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- CENTER ZONE: Sunlit Light-Theme NASA WebGL Observatory -->
+    <div class="observatory-stage" id="observatory-stage">
+      <!-- Floating Top HUD -->
+      <div class="obs-hud obs-hud--top">
+        <div class="mode-pill" role="tablist" aria-label="Map projection mode">
+          <button type="button" class="mode-pill__btn is-active" id="mode-globe" role="tab" aria-selected="true" data-mode="globe">
+            Globe
+          </button>
+          <button type="button" class="mode-pill__btn" id="mode-vietnam" role="tab" aria-selected="false" data-mode="vietnam">
+            Vietnam
+          </button>
+        </div>
+
+        <div class="obs-live-badge" id="obs-live-badge" aria-live="polite">
+          <span class="obs-live-badge__pulse" aria-hidden="true"></span>
+          <span class="obs-live-badge__code" id="hud-code">SIN</span>
+          <span class="obs-live-badge__sep" aria-hidden="true">·</span>
+          <span class="obs-live-badge__coords" id="hud-live-coords">1.35°N · 103.82°E</span>
+        </div>
+
+        <button type="button" class="glass-pill-btn" id="btn-hemisphere" title="Toggle between Asia and Americas">
+          <span class="glass-pill-btn__arrows" aria-hidden="true">⇄</span>
+          <span id="hemisphere-label">Americas</span>
+        </button>
+      </div>
+
+      <!-- Layered Interactive Canvases: Studio Backdrop + WebGL Globe + 2D Vector/Pin Overlay -->
+      <div
+        class="globe-viewport"
+        id="globe-viewport"
+        tabindex="0"
+        role="application"
+        aria-label="Interactive 3D NASA Blue Marble globe. Drag to orbit, click city pins to explore, or use arrow keys."
+      >
+        <canvas id="globe-backdrop" class="globe-layer globe-layer--backdrop" aria-hidden="true"></canvas>
+        <canvas id="globe-webgl" class="globe-layer globe-layer--webgl" aria-hidden="true"></canvas>
+        <canvas id="globe-overlay" class="globe-layer globe-layer--overlay" aria-hidden="true"></canvas>
+        <div class="pin-tooltip" id="pin-tooltip" role="tooltip" hidden></div>
+      </div>
+
+      <!-- Floating Bottom Light Frosted-Glass Dock -->
+      <div class="obs-hud obs-hud--bottom">
+        <div class="obs-dock" role="toolbar" aria-label="Observatory controls">
+          <button type="button" class="obs-dock__tour" id="btn-autotour" aria-pressed="false">
+            <span class="obs-dock__tour-icon" id="autotour-icon" aria-hidden="true">▶</span>
+            <span id="autotour-label">Auto-Tour</span>
+          </button>
+
+          <span class="obs-dock__divider" aria-hidden="true"></span>
+
+          <div class="obs-zoom" role="group" aria-label="Zoom controls">
+            <button type="button" class="obs-zoom__btn" id="btn-zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+            <button type="button" class="obs-zoom__btn obs-zoom__btn--reset" id="btn-zoom-reset" aria-label="Reset zoom" title="Reset view (0)">1×</button>
+            <button type="button" class="obs-zoom__btn" id="btn-zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+          </div>
+
+          <span class="obs-dock__divider obs-dock__divider--hint" aria-hidden="true"></span>
+
+          <span class="obs-dock__hint" id="obs-hint">Drag to orbit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT ZONE: Tactile Stacked Photo Deck + Mini Filmstrip -->
+    <aside class="deck-card-panel" aria-label="Active destination photo deck">
+      <header class="deck-header">
+        <div class="deck-header__left">
+          <span class="deck-badge" id="deck-code">SIN</span>
+          <div class="deck-header__titles">
+            <h2 class="deck-header__city" id="deck-city">Singapore</h2>
+            <p class="deck-header__sub" id="deck-subtitle">Chinatown &amp; Sentosa</p>
+          </div>
+        </div>
+        <div class="deck-header__right">
+          <span class="deck-counter" id="deck-counter">01 / 06</span>
+          <button type="button" class="deck-zoom-btn" id="deck-zoom-btn" aria-label="Open current photograph in fullscreen lightbox">
+            <span>Zoom</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 3D Fanned Stacked Photo Stage -->
+      <div class="deck-stage" id="deck-stage" aria-live="polite"></div>
+
+      <!-- Prev / Next Controls + Mini Clickable Filmstrip -->
+      <div class="deck-footer">
+        <div class="deck-actions">
+          <button type="button" class="deck-btn deck-btn--ghost" id="deck-prev-btn" aria-label="Previous photo in deck">
+            <span aria-hidden="true">←</span>
+            <span>Prev</span>
+          </button>
+          <button type="button" class="deck-btn deck-btn--solid" id="deck-next-btn" aria-label="Next photo in deck">
+            <span>Next card</span>
+            <span class="deck-btn__spin" aria-hidden="true">↻</span>
+          </button>
+        </div>
+
+        <div class="mini-strip" id="deck-filmstrip" role="tablist" aria-label="Jump directly to any photograph"></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Editorial Chapters Section -->
+  <section class="chapters-section" id="chapters" aria-labelledby="chapters-heading">
+    <!-- Sticky Translucent White Control Bar -->
+    <div class="chapters-bar">
+      <div class="chapters-bar__inner">
+        <div class="chapters-bar__left">
+          <h2 id="chapters-heading" class="sr-only">Editorial Travel Chapters</h2>
+          <div class="year-filters" role="group" aria-label="Filter chapters by year">
+            <button type="button" class="filter-pill is-active" data-year="all" aria-pressed="true">
+              <span>All chapters</span>
+              <span class="filter-pill__count" id="count-all">5</span>
+            </button>
+            <button type="button" class="filter-pill" data-year="2026" aria-pressed="false">
+              <span>2026</span>
+              <span class="filter-pill__count" id="count-2026">2</span>
+            </button>
+            <button type="button" class="filter-pill" data-year="2023" aria-pressed="false">
+              <span>2023</span>
+              <span class="filter-pill__count" id="count-2023">3</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chapters-bar__right">
+          <div class="view-toggle" role="group" aria-label="Gallery layout view">
+            <button type="button" class="view-toggle__btn is-active" data-view="collage" aria-pressed="true">
+              Studio Collage
+            </button>
+            <button type="button" class="view-toggle__btn" data-view="filmstrip" aria-pressed="false">
+              Filmstrip
+            </button>
+          </div>
+
+          <a href="#travel-top" class="back-top-btn" id="back-to-globe">
+            <span>Back to globe</span>
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapters Feed -->
+    <div class="chapters-list" id="chapters-list"></div>
+  </section>
+
+  <p class="travel-credit">
+    Earth imagery · <a href="https://svs.gsfc.nasa.gov/2915/" target="_blank" rel="noopener">NASA Blue Marble (SVS 2915)</a> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>
+  </p>
 </main>
-<script defer src="{{ '/assets/travel/atlas.js' | relative_url }}"></script>
+
+<!-- Cinema Lightbox Dialog -->
+<dialog class="lightbox travel-lightbox" id="lightbox" aria-label="Photograph lightbox viewer">
+  <div class="lightbox__shell">
+    <header class="lightbox__head">
+      <div class="lightbox__identity">
+        <span class="lightbox__stamp" id="lb-code">DEN</span>
+        <span class="lightbox__city" id="lb-city">Denver</span>
+        <span class="lightbox__sep" aria-hidden="true">·</span>
+        <span class="lightbox__counter" id="lb-counter">01 / 06</span>
+      </div>
+      <button type="button" class="lightbox__close" id="lb-close" aria-label="Close photo viewer">
+        <span aria-hidden="true">✕</span>
+        <span class="lightbox__esc">ESC</span>
+      </button>
+    </header>
+
+    <div class="lightbox__stage" id="lb-stage">
+      <button type="button" class="lightbox__nav lightbox__nav--prev" id="lb-prev" aria-label="Previous photograph">
+        <span aria-hidden="true">‹</span>
+      </button>
+
+      <figure class="lightbox__figure">
+        <img id="lb-img" class="lightbox__img" src="" alt="" decoding="async">
+      </figure>
+
+      <button type="button" class="lightbox__nav lightbox__nav--next" id="lb-next" aria-label="Next photograph">
+        <span aria-hidden="true">›</span>
+      </button>
+    </div>
+
+    <footer class="lightbox__foot">
+      <div class="lightbox__caption-block">
+        <p class="lightbox__caption" id="lb-caption"></p>
+        <span class="lightbox__date" id="lb-date"></span>
+      </div>
+      <div class="lightbox__strip" id="lb-strip" aria-label="Jump to photo in chapter"></div>
+    </footer>
+  </div>
+</dialog>
+
+<script type="application/json" id="travel-journal-data">{{ site.data.travel_journal | jsonify }}</script>
