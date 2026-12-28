@@ -1,0 +1,228 @@
+[
+  {
+    "id": "hanoi",
+    "place": "Hà Nội",
+    "dates": "23 Jul – 13 Aug",
+    "title": "Chalkboards & city walks",
+    "note": "A blue mentee badge and a chalkboard full of equations open the Math and Science Summer Program. The weekend photographs take the group out to St. Joseph’s Cathedral and Hoàn Kiếm Lake.",
+    "photos": [
+      {
+        "file": "chalkboard",
+        "date": "26 Jul 2023",
+        "alt": "An equation-filled chalkboard above the wooden benches of a summer classroom.",
+        "caption": "A classroom at the Math and Science Summer Program."
+      },
+      {
+        "file": "massp-shirt",
+        "date": "23 Jul 2023",
+        "alt": "White Math and Science Summer Program shirt laid out on patterned cushions.",
+        "caption": "The MaSSP summer shirt."
+      },
+      {
+        "file": "mentee",
+        "date": "24 Jul 2023",
+        "alt": "A hand holds a blue 2023 mentee badge on a lanyard.",
+        "caption": "A blue lanyard for the summer program."
+      },
+      {
+        "file": "cathedral",
+        "date": "30 Jul 2023",
+        "alt": "The group stands in front of the twin towers of St. Joseph’s Cathedral.",
+        "caption": "A group photograph outside St. Joseph’s Cathedral."
+      },
+      {
+        "file": "temple",
+        "date": "30 Jul 2023",
+        "alt": "Visitors walk beneath the trees towards the red pavilion at the Temple of Literature.",
+        "caption": "On the path to Khuê Văn Các."
+      },
+      {
+        "file": "lake",
+        "date": "6 Aug 2023",
+        "alt": "Turtle Tower glows gold and reflects in the dark water of Hoàn Kiếm Lake.",
+        "caption": "Turtle Tower after dark."
+      },
+      {
+        "file": "massp-close",
+        "date": "13 Aug 2023",
+        "alt": "Students hold up certificates at the closing ceremony.",
+        "caption": "Certificates on the last evening of MaSSP."
+      }
+    ],
+    "year": 2023
+  },
+  {
+    "id": "quynhon",
+    "place": "Quy Nhơn",
+    "dates": "22 – 26 Aug",
+    "title": "A science school by the sea",
+    "note": "At ICISE, the 10th Vietnam Summer School of Science brought the group to Quy Nhơn. The album moves from the lecture hall to the water, then to a room full of light at ExploraScience.",
+    "photos": [
+      {
+        "file": "icise-steps",
+        "date": "25 Aug 2023",
+        "alt": "Summer school participants sit on the steps between the tall columns at ICISE.",
+        "caption": "On the steps at ICISE after the award ceremony."
+      },
+      {
+        "file": "summer-badge",
+        "date": "22 Aug 2023",
+        "alt": "A badge for the 10th Vietnam Summer School of Science.",
+        "caption": "The badge for the 10th Vietnam Summer School of Science."
+      },
+      {
+        "file": "riverside",
+        "date": "22 Aug 2023",
+        "alt": "Green mountains rise behind a low building and a quiet stretch of water.",
+        "caption": "The water and hills beside ICISE."
+      },
+      {
+        "file": "science-stage",
+        "date": "25 Aug 2023",
+        "alt": "Summer school participants receive certificates on stage.",
+        "caption": "On stage at the Vietnam Summer School of Science."
+      },
+      {
+        "file": "science-cert",
+        "date": "25 Aug 2023",
+        "alt": "First Prize Science-a-thon Award certificate held in the auditorium.",
+        "caption": "First Prize at the summer school’s Science-a-thon."
+      },
+      {
+        "file": "explorascience",
+        "date": "26 Aug 2023",
+        "alt": "ExploraScience Quy Nhon entrance desk under its bilingual sign.",
+        "caption": "A visit to ExploraScience Quy Nhon."
+      },
+      {
+        "file": "light",
+        "date": "26 Aug 2023",
+        "alt": "An exhibit projects a blue wheel of light across a dark gallery wall.",
+        "caption": "Inside the science galleries."
+      }
+    ],
+    "year": 2023,
+    "cover": "riverside"
+  },
+  {
+    "id": "saigon",
+    "place": "TP. Hồ Chí Minh",
+    "dates": "27 Aug",
+    "title": "A Sunday at the Vallet ceremony",
+    "note": "The last morning in the album is the 2023 Vallet scholarship ceremony. Three photographs catch the sign above the stage, the certificate up close, and the recipients standing together.",
+    "photos": [
+      {
+        "file": "vallet-stage",
+        "date": "27 Aug 2023",
+        "alt": "Vallet scholarship recipients stand in a line beneath the red stage lettering.",
+        "caption": "The recipients at the 2023 Vallet scholarship ceremony."
+      },
+      {
+        "file": "vallet-hall",
+        "date": "27 Aug 2023",
+        "alt": "A blue screen announces the 2023 Vallet scholarship ceremony in Ho Chi Minh City.",
+        "caption": "The ceremony screen, dated 27 August 2023."
+      },
+      {
+        "file": "vallet-cert",
+        "date": "27 Aug 2023",
+        "alt": "A Vallet scholarship certificate and envelope photographed in warm light.",
+        "caption": "The Vallet scholarship certificate."
+      }
+    ],
+    "year": 2023
+  },
+  {
+    "id": "denver",
+    "place": "Denver",
+    "dates": "2–7 Jun",
+    "year": 2026,
+    "title": "In Denver for CVPR",
+    "note": "The CVPR album moves from the convention center lobby to the poster hall. Between the conference photos, there’s a quieter moment around a table of ramen.",
+    "photos": [
+      {
+        "file": "denver-poster",
+        "date": "7 Jun 2026",
+        "alt": "Gia Huy stands in front of a research poster in the CVPR poster hall.",
+        "caption": "In the CVPR poster hall."
+      },
+      {
+        "file": "denver-ramen",
+        "date": "2 Jun 2026",
+        "alt": "Four people sit at a table with bowls of ramen.",
+        "caption": "Ramen with the group."
+      },
+      {
+        "file": "denver-sculpture",
+        "date": "3 Jun 2026",
+        "alt": "A black sculpture of a large figure and rows of animals hangs on a white wall.",
+        "caption": "A sculpture seen during the trip."
+      },
+      {
+        "file": "denver-badge",
+        "date": "4 Jun 2026",
+        "alt": "Gia Huy wears a conference badge in front of a sponsor wall.",
+        "caption": "At the conference, badge on."
+      },
+      {
+        "file": "denver-sign",
+        "date": "5 Jun 2026",
+        "alt": "Gia Huy stands in front of large black CVPR letters.",
+        "caption": "The CVPR sign at the convention center."
+      },
+      {
+        "file": "denver-poster-side",
+        "date": "7 Jun 2026",
+        "alt": "Gia Huy looks towards a research poster from the side.",
+        "caption": "Another view of the poster session."
+      }
+    ],
+    "cover": "denver-sign"
+  },
+  {
+    "id": "singapore",
+    "place": "Singapore",
+    "dates": "7–8 Dec",
+    "year": 2026,
+    "title": "Chinatown to Sentosa",
+    "note": "The first photos follow streets and storefronts in Chinatown. The next day brings a different set of streets at Universal Studios Singapore, from an Egyptian-themed courtyard to Minion Land.",
+    "photos": [
+      {
+        "file": "singapore-crossing",
+        "date": "7 Dec 2026",
+        "alt": "A pedestrian waits by a crossing in front of a bright red Chinatown building.",
+        "caption": "A crossing in Chinatown."
+      },
+      {
+        "file": "singapore-street",
+        "date": "7 Dec 2026",
+        "alt": "Shophouses line a sunny street in Singapore’s Chinatown.",
+        "caption": "A street lined with shophouses."
+      },
+      {
+        "file": "singapore-globe",
+        "date": "8 Dec 2026",
+        "alt": "Gia Huy stands in front of the Universal Studios globe.",
+        "caption": "The globe outside Universal Studios Singapore."
+      },
+      {
+        "file": "singapore-sphinx",
+        "date": "8 Dec 2026",
+        "alt": "A sphinx sculpture stands in front of a sandstone-colored facade.",
+        "caption": "The Egyptian-themed courtyard."
+      },
+      {
+        "file": "singapore-statues",
+        "date": "8 Dec 2026",
+        "alt": "Tall statues flank an entrance at Universal Studios Singapore.",
+        "caption": "At the entrance between the statues."
+      },
+      {
+        "file": "singapore-minions",
+        "date": "8 Dec 2026",
+        "alt": "Gia Huy poses beside a Minion and the Minion Land sign.",
+        "caption": "Minion Land in the evening."
+      }
+    ]
+  }
+]

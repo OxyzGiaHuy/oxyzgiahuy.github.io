@@ -7,7 +7,7 @@ homepage:
   show_selected_publications: true
   num_news: 20
   show_research_themes: true   # strip under the profile card (_data/research_themes.yml)
-  show_recent_writing: true    # latest blog posts after Selected Publications
+  show_recent_writing: false    # latest blog posts after Selected Publications
   num_recent_writing: 3
 
 # The template attribution is retained in the footer.

@@ -1,0 +1,64 @@
+{% assign stops = site.data.travel_journal %}
+{% assign photo_root = '/assets/travel/photos/' | relative_url %}
+<link rel="stylesheet" href="{{ '/assets/travel/atlas.css' | relative_url }}">
+<main class="journey" aria-label="Travel journal">
+  <header class="journey-intro" id="travel-top">
+    <div><p class="journey-kicker">Travel <span>/</span> 2023–2026</p>
+    <h1>Somewhere along the way.</h1>
+    <p class="cover-deck">Snapshots and notes from Vietnam, Denver, and Singapore.</p></div>
+    <a class="journey-top" href="#field-notes">Read the field notes <span aria-hidden="true">↓</span></a>
+  </header>
+  <section class="journey-explore" aria-label="Explore the trip">
+    <div class="journey-map-panel">
+      <div id="travel-atlas" data-photos="{{ photo_root }}"></div>
+    </div>
+    <div class="journey-previews" aria-live="polite">
+      {% for stop in stops %}
+      {% assign preview = stop.photos.first %}
+      {% if stop.cover %}{% assign preview = stop.photos | where: 'file', stop.cover | first %}{% endif %}
+      <section class="journey-preview" data-preview="{{ stop.id }}"{% unless stop.id == 'denver' %} hidden{% endunless %}>
+        <img src="{{ photo_root }}{{ preview.file }}.webp" alt="{{ preview.alt | escape }}"{% if stop.id == 'denver' %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+        <div class="preview-caption"><p class="journey-kicker">{{ stop.dates }} {{ stop.year }}</p>
+          <h2>{{ stop.place }}</h2>
+          <a class="preview-read" href="#{{ stop.id }}">See the photos <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+    <nav class="journey-index" aria-label="Choose a destination">
+      {% for stop in stops %}
+      <a class="journey-stop" href="#{{ stop.id }}" data-stop-link="{{ stop.id }}">
+        <img src="{{ photo_root }}{{ stop.photos.first.file }}-sm.webp" alt="" width="54" height="43">
+        <span><strong>{{ stop.place }}</strong><small>{{ stop.dates }} {{ stop.year }}</small></span>
+        <span class="stop-arrow" aria-hidden="true">↗</span>
+      </a>
+      {% endfor %}
+    </nav>
+  </section>
+  <section class="journey-chapters" id="field-notes" aria-labelledby="field-notes-title">
+    <h2 class="field-title" id="field-notes-title">Field notes</h2>
+    {% for stop in stops %}
+    <article class="journey-chapter" id="{{ stop.id }}" aria-labelledby="title-{{ stop.id }}">
+      <header><p class="journey-kicker">{{ stop.place }} <span>/</span> {{ stop.dates }} {{ stop.year }}</p>
+        <h2 id="title-{{ stop.id }}">{{ stop.title }}</h2><p class="journey-note">{{ stop.note }}</p></header>
+      <div class="journey-film">
+        {% for photo in stop.photos %}
+        <figure{% if forloop.first %} class="lead-shot"{% endif %}>
+          <a href="{{ photo_root }}{{ photo.file }}.webp" data-photo data-caption="{{ photo.caption | escape }}" data-date="{{ photo.date }}" data-place="{{ stop.place }}" aria-label="View photo: {{ photo.alt | escape }}">
+            <img loading="lazy" src="{{ photo_root }}{{ photo.file }}{% unless forloop.first %}-sm{% endunless %}.webp" alt="{{ photo.alt | escape }}">
+          </a>
+          {% if forloop.first %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+        </figure>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+    <a href="#travel-top" class="journey-top">Back to the globe ↑</a>
+  </section>
+  <dialog class="journey-viewer" aria-label="Photo viewer">
+    <div class="viewer-top"><span class="viewer-place"></span><button type="button" class="viewer-close" aria-label="Close photo">Close ×</button></div>
+    <img class="viewer-image" alt="">
+    <div class="viewer-foot"><div><p class="viewer-caption"></p><small class="viewer-meta"></small></div><div class="viewer-buttons"><button type="button" data-step="-1" aria-label="Previous photo">←</button><button type="button" data-step="1" aria-label="Next photo">→</button></div></div>
+  </dialog>
+</main>
+<script defer src="{{ '/assets/travel/atlas.js' | relative_url }}"></script>
